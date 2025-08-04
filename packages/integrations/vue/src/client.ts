@@ -15,8 +15,6 @@ export default (element: HTMLElement) =>
 		slotted: Record<string, any>,
 		{ client }: Record<string, string>,
 	) => {
-		if (!element.hasAttribute('ssr')) return;
-
 		// Expose name on host component for Vue devtools
 		const name = Component.name ? `${Component.name} Host` : undefined;
 		const slots: Record<string, any> = {};

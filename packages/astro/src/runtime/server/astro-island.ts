@@ -139,6 +139,9 @@ declare const Astro: {
 			// when the parent island hydrates and re-creates this island.
 			if (!this.isConnected) return;
 
+			// If the island is already hydrated, we do not hydrate again.
+			if (!this.hasAttribute('ssr')) return;
+
 			// Wait for parent island to hydrate first so we hydrate top-down. The `ssr` attribute
 			// represents that it has not completed hydration yet.
 			const parentSsrIsland = this.parentElement?.closest('astro-island[ssr]');
@@ -146,6 +149,9 @@ declare const Astro: {
 				parentSsrIsland.addEventListener('astro:hydrate', this.hydrate, { once: true });
 				return;
 			}
+
+			// Remove the ssr attribute so do not hydrate again
+			this.removeAttribute('ssr');
 
 			const slotted = this.querySelectorAll('astro-slot');
 			const slots: Record<string, string> = {};
@@ -196,7 +202,6 @@ declare const Astro: {
 					'client-render-time',
 					(performance.now() - hydrationTimeStart).toString(),
 				);
-			this.removeAttribute('ssr');
 			this.dispatchEvent(new CustomEvent('astro:hydrate'));
 		};
 

@@ -11,7 +11,6 @@ export default (element: HTMLElement) =>
 		{ default: children, ...slotted }: Record<string, any>,
 		{ client }: Record<string, string>,
 	) => {
-		if (!element.hasAttribute('ssr')) return;
 		for (const [key, value] of Object.entries(slotted)) {
 			props[key] = h(StaticHtml, { value, name: key });
 		}

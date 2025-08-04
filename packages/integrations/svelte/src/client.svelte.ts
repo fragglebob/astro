@@ -9,8 +9,6 @@ export default (element: HTMLElement) => {
 		slotted: Record<string, any>,
 		{ client }: Record<string, string>,
 	) => {
-		if (!element.hasAttribute('ssr')) return;
-
 		let children = undefined;
 		let _$$slots: Record<string, any> | undefined = undefined;
 		let renderFns: Record<string, any> = {};

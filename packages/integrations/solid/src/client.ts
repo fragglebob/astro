@@ -6,7 +6,6 @@ const alreadyInitializedElements = new WeakMap<Element, any>();
 
 export default (element: HTMLElement) =>
 	(Component: any, props: any, slotted: any, { client }: { client: string }) => {
-		if (!element.hasAttribute('ssr')) return;
 		const isHydrate = client !== 'only';
 		const bootstrap = isHydrate ? hydrate : render;
 

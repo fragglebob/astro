@@ -71,8 +71,6 @@ export default (element: HTMLElement) =>
 		{ default: children, ...slotted }: Record<string, any>,
 		{ client }: Record<string, string>,
 	) => {
-		if (!element.hasAttribute('ssr')) return;
-
 		const actionKey = element.getAttribute('data-action-key');
 		const actionName = element.getAttribute('data-action-name');
 		const stringifiedActionResult = element.getAttribute('data-action-result');
